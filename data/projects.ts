@@ -1,3 +1,4 @@
+import { papers, projectPaper } from "./publications";
 import type { LocalizedList, LocalizedText, ProjectCategory } from "./types";
 
 export type ProjectMetric = {
@@ -46,21 +47,21 @@ export const projects: Project[] = [
     id: "ai-web3-education",
     category: "security",
     title: {
-      zh: "AI + Web3 安全教育助手项目",
+      zh: "AI + Web3 安全教育助手",
       en: "AI + Web3 Security Education Assistant",
-      zhHant: "AI + Web3 安全教育助手專案"
+      zhHant: "AI + Web3 安全教育助手"
     },
     status: {
       zh: "AIREA 2026 入围项目",
-      en: "AIREA 2026 finalist project",
+      en: "AIREA 2026 shortlist",
       zhHant: "AIREA 2026 入圍專案"
     },
     link: "https://github.com/YAXUANZ3008/airea2026-ai-teaching-tool-web3-safety",
     stack: ["Python", "JavaScript", "Shell", "GPTScan-based Pipeline", "Solidity", "solc-select", "Node.js"],
     summary: {
-      zh: "面向 AI + Education 场景的 Web3 安全教育助手，围绕智能合约扫描、失败重跑、扫描元数据导出与双语安全解释内容构建可运行原型。",
-      en: "A Web3 security education assistant for AI + Education, built around smart contract scanning, failed-project reruns, metadata export, and bilingual security explanation content.",
-      zhHant: "面向 AI + Education 場景的 Web3 安全教育助手，圍繞智慧合約掃描、失敗重跑、掃描元資料匯出與雙語安全解釋內容構建可運行原型。"
+      zh: "学习者可以扫描智能合约，阅读中英文风险解释，并导出扫描记录。原型支持批量处理和失败重试。",
+      en: "Learners can scan smart contracts, read explanations of potential risks in English and Chinese and export the results. The prototype supports batch scans and retries.",
+      zhHant: "學習者可以掃描智能合約，閱讀中英文風險解釋，並匯出掃描記錄。原型支援批量處理和失敗重試。"
     },
     highlights: {
       zh: [
@@ -84,21 +85,16 @@ export const projects: Project[] = [
     id: "multi-agent-repair",
     category: "security",
     title: {
-      zh: "Multi-Agent 智能合约修复与审计报告生成框架",
+      zh: "智能合约修复与审计报告生成",
       en: "Multi-Agent Smart Contract Repair and Audit Report Framework",
-      zhHant: "Multi-Agent 智慧合約修復與審計報告生成框架"
+      zhHant: "智能合約修復與審計報告生成"
     },
-    status: {
-      zh: "SSE 2026 已录用，CCF C",
-      en: "SSE 2026 accepted, CCF C",
-      zhHant: "SSE 2026 已錄用，CCF C"
-    },
-    paper: "From Findings to Reports: Multi-Agent Smart Contract Repair-as-a-Service with Tool Fusion, Deduplication, and Second-Pass Validation",
+    ...projectPaper(papers.sse),
     stack: ["LLM Agent", "Solidity", "Slither", "Mythril", "SmartBugs", "GPTScan", "ChainGPT", "n8n", "JSON"],
     summary: {
-      zh: "面向 Solidity 智能合约的 Multi-Agent Repair-as-a-Service 框架，将检测、工具融合、去重、误报过滤、二次验证、修复建议与报告生成整合为端到端流程。",
+      zh: "多个智能体协作核验 Solidity 合约的检测结果，合并重复项、筛查误报，再生成修复建议与审计报告。",
       en: "A Multi-Agent Repair-as-a-Service framework for Solidity contracts that integrates detection, tool fusion, deduplication, false-positive filtering, second-pass validation, repair suggestions, and report generation.",
-      zhHant: "面向 Solidity 智慧合約的 Multi-Agent Repair-as-a-Service 框架，將檢測、工具融合、去重、誤報過濾、二次驗證、修復建議與報告生成整合為端到端流程。"
+      zhHant: "多個智能體協作核驗 Solidity 合約的檢測結果，合併重複項、篩查誤報，再生成修復建議與審計報告。"
     },
     metrics: [
       {
@@ -107,24 +103,24 @@ export const projects: Project[] = [
       },
       {
         value: "22.49%",
-        label: { zh: "平均 findings 减少率", en: "average finding reduction", zhHant: "平均 findings 減少率" }
+        label: { zh: "发现条目减少比例", en: "reduction in findings", zhHant: "發現條目減少比例" }
       }
     ],
     highlights: {
       zh: [
         "参与设计面向 Solidity 智能合约的 Multi-Agent Repair-as-a-Service 框架，将漏洞检测、工具融合、结果去重、误报过滤、二次验证、修复建议与报告生成整合为端到端流程。",
         "围绕 Tool Fusion 模块整合 Slither、Mythril、SmartBugs、GPTScan 与 ChainGPT 等异构分析结果，将不同工具输出归一化为统一 JSON 表示。",
-        "在 33 个 Web3Bugs 智能合约样本上进行实验分析，将 498 条原始 findings 缩减为 386 条 retained findings，平均减少率约 22.49%。"
+        "在 33 个 Web3Bugs 智能合约样本上进行实验分析，将 498 条原始 findings 缩减为 386 条 retained findings，总数减少约 22.49%。"
       ],
       en: [
         "Helped design a Multi-Agent Repair-as-a-Service framework for Solidity contracts, integrating vulnerability detection, tool fusion, deduplication, false-positive filtering, second-pass validation, repair suggestions, and report generation.",
         "Integrated heterogeneous outputs from Slither, Mythril, SmartBugs, GPTScan, and ChainGPT in the Tool Fusion module and normalized them into a unified JSON representation.",
-        "Analyzed 33 Web3Bugs smart contract samples, reducing 498 raw findings to 386 retained findings, with an average reduction rate of about 22.49%."
+        "Analyzed 33 Web3Bugs smart contract samples, reducing 498 raw findings to 386 retained findings, with a reduction of about 22.49%."
       ],
       zhHant: [
         "參與設計面向 Solidity 智慧合約的 Multi-Agent Repair-as-a-Service 框架，將漏洞檢測、工具融合、結果去重、誤報過濾、二次驗證、修復建議與報告生成整合為端到端流程。",
         "圍繞 Tool Fusion 模組整合 Slither、Mythril、SmartBugs、GPTScan 與 ChainGPT 等異構分析結果，將不同工具輸出歸一化為統一 JSON 表示。",
-        "在 33 個 Web3Bugs 智慧合約樣本上進行實驗分析，將 498 條原始 findings 縮減為 386 條 retained findings，平均減少率約 22.49%。"
+        "在 33 個 Web3Bugs 智慧合約樣本上進行實驗分析，將 498 條原始 findings 縮減為 386 條 retained findings，總數減少約 22.49%。"
       ]
     }
   },
@@ -132,16 +128,11 @@ export const projects: Project[] = [
     id: "openclaw-audit",
     category: "security",
     title: {
-      zh: "OpenClaw-Based 智能合约审计报告生成工作流",
+      zh: "基于 OpenClaw 的智能合约审计报告生成工作流",
       en: "OpenClaw-Based Smart Contract Audit Report Workflow",
-      zhHant: "OpenClaw-Based 智慧合約審計報告生成工作流"
+      zhHant: "基於 OpenClaw 的智能合約審計報告生成工作流"
     },
-    status: {
-      zh: "CCSB 2026 已录用，EI",
-      en: "CCSB 2026 accepted, EI",
-      zhHant: "CCSB 2026 已錄用，EI"
-    },
-    paper: "Evaluating an OpenClaw-Based Workflow for Smart Contract Audit Report Generation",
+    ...projectPaper(papers.ccsb),
     stack: ["OpenClaw", "LLM Agent", "Multi-Agent Workflow", "Solidity", "Web3Bugs", "JSON Schema"],
     summary: {
       zh: "将一次性 LLM 问答改造为可检查、可复现的多阶段 Solidity 审计工作流，并基于 Web3Bugs 完成项目级实验。",
@@ -177,41 +168,6 @@ export const projects: Project[] = [
     }
   },
   {
-    id: "cross-chain-survey",
-    category: "security",
-    title: {
-      zh: "跨链桥智能合约安全与 AI 辅助分析综述",
-      en: "Survey on Cross-Chain Bridge Smart Contract Security and AI-assisted Analysis",
-      zhHant: "跨鏈橋智慧合約安全與 AI 輔助分析綜述"
-    },
-    status: {
-      zh: "在研 / Survey",
-      en: "In progress / Survey",
-      zhHant: "在研 / Survey"
-    },
-    paper: "A Survey of AI-Integrated Smart Contract Analysis on Cross-Chain Bridge",
-    stack: ["Cross-chain Bridge", "Smart Contract Security", "LLM-assisted Auditing", "Static Analysis", "Fuzzing", "Formal Verification"],
-    summary: {
-      zh: "围绕跨链桥架构、交互阶段、攻击面、漏洞类型与智能合约分析方法之间的对应关系进行综述。",
-      en: "A survey mapping cross-chain bridge architecture, interaction phases, attack surfaces, vulnerability types, and smart contract analysis methods.",
-      zhHant: "圍繞跨鏈橋架構、互動階段、攻擊面、漏洞類型與智慧合約分析方法之間的對應關係進行綜述。"
-    },
-    highlights: {
-      zh: [
-        "参与撰写面向跨链桥安全的 AI-integrated smart contract analysis 综述，梳理跨链桥架构、交互阶段、攻击面、漏洞类型与智能合约分析方法之间的对应关系。",
-        "对静态分析、符号执行、模糊测试、形式化验证、深度学习与 LLM/Agent 辅助审计方法进行横向比较。"
-      ],
-      en: [
-        "Contributed to a survey on AI-integrated smart contract analysis for cross-chain bridge security, mapping bridge architecture, interaction phases, attack surfaces, vulnerability types, and analysis methods.",
-        "Compared static analysis, symbolic execution, fuzzing, formal verification, deep learning, and LLM/Agent-assisted auditing methods."
-      ],
-      zhHant: [
-        "參與撰寫面向跨鏈橋安全的 AI-integrated smart contract analysis 綜述，梳理跨鏈橋架構、互動階段、攻擊面、漏洞類型與智慧合約分析方法之間的對應關係。",
-        "對靜態分析、符號執行、模糊測試、形式化驗證、深度學習與 LLM/Agent 輔助審計方法進行橫向比較。"
-      ]
-    }
-  },
-  {
     id: "review-intelligence",
     category: "data",
     title: {
@@ -219,12 +175,7 @@ export const projects: Project[] = [
       en: "Evidence-Grounded Review Intelligence and Multi-Agent Analysis",
       zhHant: "電商評論可信知識發現與多智能體分析專案"
     },
-    status: {
-      zh: "WI-IAT 2026 已录用，CCF C",
-      en: "Accepted at WI-IAT 2026, CCF C",
-      zhHant: "WI-IAT 2026 已錄用，CCF C"
-    },
-    paper: "Evidence-Grounded Review Intelligence for Inspectable E-Commerce Knowledge Discovery",
+    ...projectPaper(papers.wi),
     stack: ["Python", "BERT", "BERTopic", "TF-IDF", "Logistic Regression", "Random Forest", "n8n", "DeepSeek", "LLM Agent", "JSON"],
     summary: {
       zh: "将情感分类、主题发现、证据抽取与业务洞察生成整合为可检查的多阶段电商评论知识发现框架。",
@@ -267,12 +218,7 @@ export const projects: Project[] = [
       en: "Privacy-Preserving eVTOL Flight Data and Blockchain Traceability",
       zhHant: "eVTOL 飛行資料隱私保護與區塊鏈溯源專案"
     },
-    status: {
-      zh: "ADMA 2026 已录用，CCF C",
-      en: "Accepted at ADMA 2026, CCF C",
-      zhHant: "ADMA 2026 已錄用，CCF C"
-    },
-    paper: "eVTOken: A Privacy-Preserving and Traceable Data Infrastructure for Trustworthy Low-Altitude Economy Application",
+    ...projectPaper(papers.adma),
     stack: ["Blockchain", "Tokenization", "NFT", "IPFS", "AES-GCM-256", "Solidity", "Foundry", "eVTOL Flight Data"],
     summary: {
       zh: "eVTOken 框架结合链下加密、IPFS 内容寻址与链上 NFT 生命周期操作，用于飞行数据确权、监管审计和数据共享。",

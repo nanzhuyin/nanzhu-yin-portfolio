@@ -1,30 +1,22 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
-import { revealTransition, revealVariants, revealViewport } from "@/lib/motion";
+import { useEffect, useRef, type ReactNode } from "react";
 
-export function MotionReveal({
-  children,
-  className = "",
-  delay = 0
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : "hidden"}
-      whileInView="visible"
-      viewport={revealViewport}
-      variants={revealVariants}
-      transition={revealTransition(delay)}
-    >
-      {children}
-    </motion.div>
-  );
+export function MotionReveal({children, className = ""}: {children: ReactNode; className?: string}) {
+  const element = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = element.current;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!node || media.matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        if (!media.matches) node.animate([{opacity: .52, transform: "translateY(14px)"}, {opacity: 1, transform: "none"}],
+          { duration: 510, easing: "cubic-bezier(.22,1,.36,1)" });
+      }
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return <div className={className} ref={element}>{children}</div>;
 }

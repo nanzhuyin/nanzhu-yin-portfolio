@@ -1,62 +1,42 @@
 import type { LocalizedText } from "./types";
 
-export type Publication = {
-  id: string;
-  title: LocalizedText;
-  venue: string;
-  status: LocalizedText;
-  note?: LocalizedText;
+const published = { zh: "已发表", en: "Published", zhHant: "已發表" };
+const accepted = { zh: "已录用", en: "Accepted", zhHant: "已錄用" };
+
+export const papers = {
+  wi: {
+    venue: "WI-IAT 2026",
+    title: "Evidence-Grounded Review Intelligence for Inspectable E-Commerce Knowledge Discovery",
+    status: accepted,
+    href: "https://www.wi-iat.info/wi-iat2026/pdf/WI_IAT_26_Program.pdf#page=50"
+  },
+  adma: {
+    venue: "ADMA 2026",
+    title: "eVTOken: A Privacy-Preserving and Traceable Data Infrastructure for Trustworthy Low-Altitude Economy Application",
+    status: published,
+    href: "https://doi.org/10.1007/978-981-92-7744-5_27"
+  },
+  ccsb: {
+    venue: "CCSB 2026",
+    title: "Evaluating an OpenClaw-Based Workflow for Smart Contract Audit Report Generation",
+    status: published,
+    href: "https://doi.org/10.1109/CCSB71176.2026.11716475"
+  },
+  sse: {
+    venue: "SSE 2026",
+    title: "From Findings to Reports: Multi-Agent Smart Contract Repair-as-a-Service with Tool Fusion, Deduplication, and Second-Pass Validation",
+    status: published,
+    href: "https://doi.org/10.1109/SSE72781.2026.00038"
+  }
 };
 
-export const publications: Publication[] = [
-  {
-    id: "sse-2026",
-    title: {
-      zh: "From Findings to Reports: Multi-Agent Smart Contract Repair-as-a-Service with Tool Fusion, Deduplication, and Second-Pass Validation",
-      en: "From Findings to Reports: Multi-Agent Smart Contract Repair-as-a-Service with Tool Fusion, Deduplication, and Second-Pass Validation",
-      zhHant: "From Findings to Reports: Multi-Agent Smart Contract Repair-as-a-Service with Tool Fusion, Deduplication, and Second-Pass Validation"
-    },
-    venue: "SSE 2026 / CCF C",
-    status: { zh: "已录用", en: "Accepted", zhHant: "已錄用" }
-  },
-  {
-    id: "ccsb-2026",
-    title: {
-      zh: "Evaluating an OpenClaw-Based Workflow for Smart Contract Audit Report Generation",
-      en: "Evaluating an OpenClaw-Based Workflow for Smart Contract Audit Report Generation",
-      zhHant: "Evaluating an OpenClaw-Based Workflow for Smart Contract Audit Report Generation"
-    },
-    venue: "CCSB 2026 / EI",
-    status: { zh: "已录用", en: "Accepted", zhHant: "已錄用" }
-  },
-  {
-    id: "wi-iat-2026",
-    title: {
-      zh: "Evidence-Grounded Review Intelligence for Inspectable E-Commerce Knowledge Discovery",
-      en: "Evidence-Grounded Review Intelligence for Inspectable E-Commerce Knowledge Discovery",
-      zhHant: "Evidence-Grounded Review Intelligence for Inspectable E-Commerce Knowledge Discovery"
-    },
-    venue: "WI-IAT 2026 / CCF C",
-    status: { zh: "已录用", en: "Accepted", zhHant: "已錄用" }
-  },
-  {
-    id: "adma-2026",
-    title: {
-      zh: "eVTOken: A Privacy-Preserving and Traceable Data Infrastructure for Trustworthy Low-Altitude Economy Application",
-      en: "eVTOken: A Privacy-Preserving and Traceable Data Infrastructure for Trustworthy Low-Altitude Economy Application",
-      zhHant: "eVTOken: A Privacy-Preserving and Traceable Data Infrastructure for Trustworthy Low-Altitude Economy Application"
-    },
-    venue: "ADMA 2026 / CCF C",
-    status: { zh: "已录用", en: "Accepted", zhHant: "已錄用" }
-  },
-  {
-    id: "cross-chain-survey",
-    title: {
-      zh: "A Survey of AI-Integrated Smart Contract Analysis on Cross-Chain Bridge",
-      en: "A Survey of AI-Integrated Smart Contract Analysis on Cross-Chain Bridge",
-      zhHant: "A Survey of AI-Integrated Smart Contract Analysis on Cross-Chain Bridge"
-    },
-    venue: "Survey",
-    status: { zh: "在研", en: "In progress", zhHant: "在研" }
-  }
-];
+export function projectPaper({ title, venue, status }: (typeof papers)[keyof typeof papers]) {
+  return {
+    paper: title,
+    status: {
+      zh: `${venue} · ${status.zh}`,
+      en: `${venue} · ${status.en}`,
+      zhHant: `${venue} · ${status.zhHant}`
+    } satisfies LocalizedText
+  };
+}

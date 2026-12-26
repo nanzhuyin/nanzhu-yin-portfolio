@@ -1,64 +1,54 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { awards, education } from "@/data/education";
 import { i18n } from "@/data/i18n";
 import { t, tl } from "@/lib/i18n";
-import { revealTransition, revealVariants, revealViewport } from "@/lib/motion";
 import { EntityBadge } from "./entity-badge";
 import { useSite } from "./site-provider";
 import { SectionHeading } from "./section-heading";
+import styles from "./timeline.module.css";
+
+const honors = { zh: "奖项与证书", en: "Awards & certificates", zhHant: "獎項與證書" };
 
 export function EducationSection() {
   const { locale } = useSite();
-  const reduceMotion = useReducedMotion();
 
   return (
     <section id="education" className="shell section-band section-space">
       <SectionHeading number="05" eyebrow={i18n.sections.education.eyebrow} title={i18n.sections.education.title} />
-
-      <div className="grid gap-10 lg:grid-cols-12">
-        <div className="relative lg:col-span-9">
-          <div className="absolute bottom-0 left-[1.4rem] top-0 w-px bg-[rgb(var(--line)/0.13)]" aria-hidden="true" />
-          {education.map((item, index) => (
-            <motion.article
-              key={`${item.period}-${t(item.degree, locale)}`}
-              className="relative grid gap-4 border-t border-[rgb(var(--line)/0.12)] py-7 pl-20 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-8"
-              initial={reduceMotion ? false : "hidden"}
-              whileInView="visible"
-              viewport={revealViewport}
-              variants={revealVariants}
-              transition={revealTransition(index * 0.05)}
-            >
-              <EntityBadge badge={item.badge} className="absolute left-0 top-4" />
-              <div>
-                <h3 className="text-xl font-medium text-[rgb(var(--text))] md:text-2xl">{t(item.school, locale)}</h3>
-                <p className="mt-2 text-sm leading-7 text-[rgb(var(--muted))]">{t(item.degree, locale)}</p>
-                {item.details ? <p className="mt-2 text-xs leading-6 text-[rgb(var(--faint))]">{t(item.details, locale)}</p> : null}
+      <div className={styles.education}>
+        <div className={styles.degrees}>
+          {education.map((item) => (
+            <article key={item.degree.en} className={styles.entry}>
+              <EntityBadge badge={item.badge} />
+              <div className={styles.record}>
+                <div className={styles.identity}>
+                  <h3>{t(item.degree, locale)}</h3>
+                  <p className={styles.date}>{typeof item.period === "string" ? item.period : t(item.period, locale)}</p>
+                </div>
+                <p className={styles.school}>
+                  {t(item.school, locale)}
+                  {item.distinction && <span className="mono">{item.distinction}</span>}
+                </p>
+                {item.details && <p className={styles.summary}>{t(item.details, locale)}</p>}
               </div>
-              <p className="mono text-[10px] uppercase tracking-[0.12em] text-[rgb(var(--accent))]">{item.period}</p>
-            </motion.article>
+            </article>
           ))}
         </div>
-
-        <motion.aside
-          className="border-t border-[rgb(var(--accent))] pt-5 lg:col-span-3"
-          initial={reduceMotion ? false : "hidden"}
-          whileInView="visible"
-          viewport={revealViewport}
-          variants={revealVariants}
-          transition={revealTransition(0.08)}
-        >
-          <p className="eyebrow">{t(i18n.labels.awards, locale)}</p>
-          <ul className="mt-6 grid gap-5">
-            {tl(awards, locale).map((award, index) => (
-              <li key={award} className="grid grid-cols-[1.75rem_1fr] gap-3 text-sm leading-7 text-[rgb(var(--muted))]">
-                <span className="mono text-[10px] text-[rgb(var(--accent))]">{String(index + 1).padStart(2, "0")}</span>
+        <aside className={styles.awards}>
+          <h3 className={styles.groupTitle}>{t(honors, locale)}</h3>
+          <ul>
+            {tl(awards, locale).map((award) => (
+              <li key={award}>
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+                  <circle cx="12" cy="8.5" r="6.5" />
+                  <path d="m8 14-1 8 5-3 5 3-1-8" />
+                </svg>
                 <span>{award}</span>
               </li>
             ))}
           </ul>
-        </motion.aside>
+        </aside>
       </div>
     </section>
   );

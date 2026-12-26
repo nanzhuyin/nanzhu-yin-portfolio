@@ -4,11 +4,12 @@ export type Education = {
   badge: EntityBadge;
   school: LocalizedText;
   degree: LocalizedText;
-  period: string;
+  period: string | LocalizedText;
+  distinction?: string;
   details?: LocalizedText;
 };
 
-const lingnanBadge: EntityBadge = {
+export const lingnanBadge: EntityBadge = {
   label: "Lingnan University",
   imageSrc: "/affiliations/lingnan-crest.svg",
   shape: "square",
@@ -29,52 +30,58 @@ export const education: Education[] = [
     badge: lingnanBadge,
     school: { zh: "岭南大学", en: "Lingnan University", zhHant: "嶺南大學" },
     degree: {
-      zh: "人工智能研究博士（DAIS）｜在读",
-      en: "Doctor of Artificial Intelligence Studies (DAIS) | Currently enrolled",
-      zhHant: "人工智能研究博士（DAIS）｜在讀"
+      zh: "人工智能研究博士（DAIS）在读",
+      en: "Doctor of Artificial Intelligence Studies (DAIS)",
+      zhHant: "人工智能研究博士（DAIS）在讀"
     },
-    period: "2026 - 2029",
-    details: { zh: "预计 2026 - 2029", en: "Expected 2026 - 2029", zhHant: "預計 2026 - 2029" }
-  },
-  {
-    badge: lingnanBadge,
-    school: { zh: "岭南大学", en: "Lingnan University", zhHant: "嶺南大學" },
-    degree: {
-      zh: "人工智能与商业分析理学硕士｜GPA：3.53/4.0｜Distinction 毕业",
-      en: "MSc in Artificial Intelligence and Business Analytics | GPA: 3.53/4.0 | Distinction",
-      zhHant: "人工智慧與商業分析理學碩士｜GPA：3.53/4.0｜Distinction 畢業"
-    },
-    period: "2025 - 2026",
+    period: { zh: "2026 – 至今", en: "2026 – Present", zhHant: "2026 – 至今" },
     details: {
-      zh: "主修：机器学习、深度学习、区块链、人工智能基础",
-      en: "Major coursework: Machine Learning, Deep Learning, Blockchain, Fundamentals of Artificial Intelligence",
-      zhHant: "主修：機器學習、深度學習、區塊鏈、人工智慧基礎"
+      zh: "研究大模型如何辅助智能合约安全分析，以及如何评估审计工作流。",
+      en: "My research examines how language models support smart contract security analysis and how to evaluate audit workflows.",
+      zhHant: "研究大型語言模型如何輔助智能合約安全分析，以及如何評估審計工作流程。"
     }
   },
   {
     badge: lingnanBadge,
     school: { zh: "岭南大学", en: "Lingnan University", zhHant: "嶺南大學" },
     degree: {
-      zh: "融合科技理学硕士｜GPA：3.33/4.0",
-      en: "MSc in Integrated Technology | GPA: 3.33/4.0",
-      zhHant: "融合科技理學碩士｜GPA：3.33/4.0"
+      zh: "人工智能与商业分析理学硕士",
+      en: "MSc in Artificial Intelligence and Business Analytics",
+      zhHant: "人工智能與商業分析理學碩士"
     },
-    period: "2024 - 2025",
+    period: "2025 – 2026",
+    distinction: "GPA 3.53/4.0 · Distinction",
     details: {
-      zh: "主修：计算机系统与编程基础、控制系统与人工智能应用、产品与流程设计",
-      en: "Major coursework: Computer Systems and Programming Fundamentals, Control Systems and AI Applications, Product and Process Design",
-      zhHant: "主修：計算機系統與編程基礎、控制系統與人工智慧應用、產品與流程設計"
+      zh: "主修机器学习、深度学习、区块链与人工智能基础。",
+      en: "Coursework included machine learning, deep learning, blockchain and the foundations of AI.",
+      zhHant: "主修機器學習、深度學習、區塊鏈與人工智能基礎。"
+    }
+  },
+  {
+    badge: lingnanBadge,
+    school: { zh: "岭南大学", en: "Lingnan University", zhHant: "嶺南大學" },
+    degree: {
+      zh: "融合科技理学硕士",
+      en: "MSc in Cross-disciplinary Technologies",
+      zhHant: "融合科技理學碩士"
+    },
+    period: "2024 – 2025",
+    distinction: "GPA 3.33/4.0",
+    details: {
+      zh: "主修计算机系统与编程基础、控制系统与人工智能应用、产品与流程设计。",
+      en: "I studied computer systems and programming, control systems and AI applications, and product and process design.",
+      zhHant: "主修計算機系統與編程基礎、控制系統與人工智能應用、產品與流程設計。"
     }
   },
   {
     badge: cqustBadge,
     school: { zh: "重庆科技大学", en: "Chongqing University of Science and Technology", zhHant: "重慶科技大學" },
-    degree: { zh: "本科，能源化学工程", en: "Bachelor, Energy and Chemical Engineering", zhHant: "本科，能源化學工程" },
-    period: "2020 - 2024",
+    degree: { zh: "能源化学工程学士", en: "BEng in Energy Chemical Engineering", zhHant: "能源化學工程學士" },
+    period: "2020 – 2024",
     details: {
-      zh: "主修：物理化学、有机化学、无机化学、分析化学",
-      en: "Major coursework: Physical Chemistry, Organic Chemistry, Inorganic Chemistry, Analytical Chemistry",
-      zhHant: "主修：物理化學、有機化學、無機化學、分析化學"
+      zh: "主修物理化学、有机化学、无机化学与分析化学。",
+      en: "I studied physical, organic, inorganic and analytical chemistry.",
+      zhHant: "主修物理化學、有機化學、無機化學與分析化學。"
     }
   }
 ];

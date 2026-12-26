@@ -1,0 +1,131 @@
+% !TEX program = pdflatex
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,left=0.49in,right=0.49in,top=0.39in,bottom=0.39in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{CJKutf8}
+\usepackage{newtxtext}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.02}
+\setlist[itemize]{leftmargin=1.25em,itemsep=0.8pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}
+  {\bfseries\fontsize{11.5}{12.5}\selectfont}
+  {}{0pt}{}
+  [\vspace{-2pt}\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+\newcommand{\entry}[2]{%
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.45in}@{}}
+    \textbf{#1} & \textbf{#2}
+  \end{tabularx}\vspace{0.5pt}
+}
+\newcommand{\entrysub}[3]{%
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.45in}@{}}
+    \textbf{#1} & \textbf{#2}\\[-1pt]
+    \multicolumn{2}{@{}l@{}}{\footnotesize #3}
+  \end{tabularx}\vspace{0.5pt}
+}
+\newcommand{\tech}[1]{\textbf{技术栈：}\textit{#1}\par\vspace{-1pt}}
+\newcommand{\skillrow}[2]{%
+  \begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{1.18in}>{\raggedright\arraybackslash}X@{}}
+    #1 & #2
+  \end{tabularx}\vspace{0.6pt}
+}
+
+\begin{document}
+\begin{CJK*}{UTF8}{gbsn}
+\fontsize{8.35}{9.5}\selectfont
+
+\begin{center}
+  {\fontsize{17}{18}\selectfont\bfseries 阴南竹}\par\vspace{1pt}
+  \href{mailto:kakaxiyidaqi@gmail.com}{kakaxiyidaqi@gmail.com}\par\vspace{1pt}
+\end{center}
+\vspace{-4pt}
+
+\section{个人简介}
+岭南大学人工智能研究博士（DAIS）在读，港专学院兼职讲师。研究大语言模型在智能合约审计中的应用，重点考察多智能体如何整合不同工具的检测结果、核验证据并生成可复查的审计报告。
+
+\section{教育背景}
+\entry{岭南大学 | 人工智能研究博士（DAIS）}{2026 -- 至今}
+\entrysub{岭南大学 | 硕士，人工智能与商业分析}{2025 -- 2026}{GPA：3.53/4.0 | Distinction | 相关课程：机器学习、深度学习、区块链、人工智能基础}
+\entrysub{岭南大学 | 硕士，融合科技}{2024 -- 2025}{GPA：3.33/4.0 | 相关课程：计算机系统与编程基础、控制系统与人工智能应用、产品与流程设计}
+\entrysub{重庆科技大学 | 本科，能源化学工程}{2020 -- 2024}{相关课程：物理化学、有机化学、无机化学、分析化学}
+
+\section{教学经历}
+\entry{港专学院 | 兼职讲师}{2026.09 -- 至今}
+\begin{itemize}
+  \item 在网络空间科技学院承担课堂教学，编写教学材料并参与课程评估。
+\end{itemize}
+\entry{岭南大学 | 兼职助教}{课堂教学支持}
+\begin{itemize}
+  \item 分步演示课程软件的安装、环境配置和基本操作，指导学生独立完成课堂练习。
+  \item 跟进学生的实践进度，协助排查依赖缺失、环境配置和软件使用问题。
+\end{itemize}
+
+\section{实习经历}
+\entry{成都凯迪飞研科技有限责任公司 | 开发工程师助理}{2026.06 -- 2026.08}
+\tech{Ubuntu、Docker、GPUStack、LightRAG、MinerU、LlamaIndex、PostgreSQL、Neo4j、Milvus、FastAPI}
+\begin{itemize}
+  \item 参与内网公文自动排版系统的部署与联调，验证从 Word 文件上传、内容识别、自动排版到 DOCX 文件返回的完整流程。
+  \item 测试 LightRAG 知识库的文档解析、图谱构建和检索功能，核查查询接口返回的引用信息。
+  \item 梳理文档元数据、实体关系和向量索引的存储方式，编写接口说明、部署指南和故障排查文档。
+\end{itemize}
+\entry{协创数据技术股份有限公司 | 软件工程师助理}{2025.07 -- 2025.08}
+\tech{Linux、Ubuntu、虚拟机、Shell、SDK 编译}
+\begin{itemize}
+  \item 在 Ubuntu 虚拟机中配置编译工具链和依赖，执行企业 SDK 构建脚本并验证输出。
+  \item 根据编译日志定位依赖缺失、路径错误、权限不足和版本冲突，调整环境配置后重新构建。
+\end{itemize}
+
+\section{研究与项目经历}
+\entry{多智能体辅助的智能合约审计与报告生成}{Web3Bugs}
+\begin{itemize}
+  \item 参与设计 Solidity 合约审计流程，将 Slither、Mythril 等工具的输出统一为 JSON 格式，供智能体合并重复发现、复核证据和生成报告。
+  \item 在 33 个 Web3Bugs 样本上分析审计结果，498 条原始发现经去重与复核后保留 386 条。
+\end{itemize}
+\entry{基于 OpenClaw 的智能合约审计报告生成}{Web3Bugs}
+\begin{itemize}
+  \item 参与设计八阶段审计流程，将上下文整理、证据核验、误报筛查和报告生成分开，便于逐步复查中间结果。
+  \item 处理 102 份项目报告，生成 96 份格式有效的 JSON 审计报告，按 21 个漏洞类别统计其中的 245 条发现。
+\end{itemize}
+\entry{AI + Web3 安全教育助手}{AIREA 2026 入围}
+\tech{Python、JavaScript、Shell、Solidity、GPTScan、solc-select、Node.js}
+\begin{itemize}
+  \item 参与开发面向学习者的 Web3 安全教育原型，结合合约扫描结果提供中英文风险解释。
+  \item 搭建单项目与批量扫描流程，支持失败重试和元数据导出，处理 Solidity 编译器版本与项目依赖的兼容问题。
+\end{itemize}
+
+\section{论文与发表}
+\entry{Evaluating an OpenClaw-Based Workflow for Smart Contract Audit Report Generation}{CCSB 2026 | 已发表\newline \href{https://doi.org/10.1109/CCSB71176.2026.11716475}{DOI}}
+\entry{eVTOken: A Privacy-Preserving and Traceable Data Infrastructure for Trustworthy Low-Altitude Economy Application}{ADMA 2026 | 已发表\newline CCF C | \href{https://doi.org/10.1007/978-981-92-7744-5_27}{DOI}}
+\entry{From Findings to Reports: Multi-Agent Smart Contract Repair-as-a-Service with Tool Fusion, Deduplication, and Second-Pass Validation}{SSE 2026 | 已发表\newline CCF C | \href{https://doi.org/10.1109/SSE72781.2026.00038}{DOI}}
+\entry{Evidence-Grounded Review Intelligence for Inspectable E-Commerce Knowledge Discovery}{WI-IAT 2026 | 已录用\newline \href{https://www.wi-iat.info/wi-iat2026/pdf/WI_IAT_26_Program.pdf\#page=50}{会议议程}}
+
+\section{技能清单}
+\skillrow{研究方法}{文献综述、实验设计、基准数据集分析、证据核验、技术写作}
+\skillrow{教学实践}{教学材料编写、课堂演示、上机指导、学习评估与技术答疑}
+\skillrow{编程与数据结构}{Python、JavaScript、Solidity、图与哈希表、排序与检索、算法复杂度分析}
+\skillrow{AI 与数据系统}{OpenClaw、LightRAG、MinerU、LlamaIndex、BERT、BERTopic、PostgreSQL、Neo4j、Milvus}
+\skillrow{工程工具}{Linux、Docker、Shell、GPUStack、Ollama、FastAPI、Node.js、GitHub}
+\skillrow{智能合约与区块链}{Slither、Mythril、SmartBugs、GPTScan、Ethereum 测试网、ERC-20、ERC-721、IPFS}
+
+\section{奖项与证书}
+\begin{itemize}
+  \item 大学英语四级
+  \item 重庆科技大学化学实验竞赛团体二等奖
+\end{itemize}
+
+\end{CJK*}
+\end{document}

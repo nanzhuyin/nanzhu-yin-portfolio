@@ -1,21 +1,29 @@
-import Link from "next/link";
+"use client";
+
+import { Header } from "@/components/header";
+import { useSite } from "@/components/site-provider";
+import { Icon } from "@/components/icon";
+import { KnowledgeBackground } from "@/components/knowledge-background";
+import { withBasePath } from "@/lib/paths";
+import { t } from "@/lib/i18n";
 
 export default function NotFound() {
+  const { locale } = useSite();
   return (
-    <main className="not-found-grid grid min-h-[100dvh] place-items-center px-4 py-16">
-      <section className="panel panel-rule w-full max-w-4xl overflow-hidden" aria-labelledby="not-found-title">
-        <div className="grid md:grid-cols-12">
-          <div className="border-b border-[rgb(var(--line)/0.12)] p-8 md:col-span-5 md:border-b-0 md:border-r md:p-12">
-            <p className="eyebrow">Missing frame / 404</p>
-            <p className="display mt-10 text-8xl leading-none text-[rgb(var(--accent))] md:text-9xl">404</p>
+    <>
+      <Header standalone />
+      <main className="shell grid min-h-[100svh] place-items-center pb-14 pt-24 text-center">
+        <section className="w-full">
+          <div className="relative mx-auto w-full max-w-[460px]">
+            <KnowledgeBackground />
+            <p className="display absolute inset-0 grid place-items-center text-[clamp(100px,22vw,175px)] text-[rgb(var(--accent))]">404</p>
           </div>
-          <div className="p-8 md:col-span-7 md:p-12">
-            <h1 id="not-found-title" className="display text-5xl leading-[0.95] text-[rgb(var(--text))] md:text-7xl">Page not found</h1>
-            <p className="mt-6 max-w-md text-sm leading-8 text-[rgb(var(--muted))]">This frame is not part of the current research record. 返回开场，继续浏览研究、项目与学术经历。</p>
-            <Link className="button-primary mt-8" href="/">Return to opening frame <span aria-hidden="true">→</span></Link>
-          </div>
-        </div>
-      </section>
-    </main>
+          <h1 className="display text-4xl md:text-5xl">{t({zh:"找不到这个页面",en:"Page not found",zhHant:"找不到這個頁面"},locale)}</h1>
+          <a className="button-primary mt-9" href={withBasePath("/")}>
+            {t({zh:"返回首页",en:"Return home",zhHant:"返回首頁"},locale)} <Icon name="next" />
+          </a>
+        </section>
+      </main>
+    </>
   );
 }

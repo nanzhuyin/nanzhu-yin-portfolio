@@ -1,0 +1,128 @@
+% !TEX program = pdflatex
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,left=0.49in,right=0.49in,top=0.39in,bottom=0.39in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.02}
+\setlist[itemize]{leftmargin=1.25em,itemsep=0.8pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}
+  {\bfseries\fontsize{11.5}{12.5}\selectfont}
+  {}{0pt}{}
+  [\vspace{-2pt}\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+\newcommand{\entry}[2]{%
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.55in}@{}}
+    \textbf{#1} & \textbf{#2}
+  \end{tabularx}\vspace{0.5pt}
+}
+\newcommand{\entrysub}[3]{%
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.55in}@{}}
+    \textbf{#1} & \textbf{#2}\\[-1pt]
+    \multicolumn{2}{@{}l@{}}{\footnotesize #3}
+  \end{tabularx}\vspace{0.5pt}
+}
+\newcommand{\tech}[1]{\textbf{Technologies: }\textit{#1}\par\vspace{-1pt}}
+\newcommand{\skillrow}[2]{%
+  \begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{1.30in}>{\raggedright\arraybackslash}X@{}}
+    #1 & #2
+  \end{tabularx}\vspace{0.6pt}
+}
+
+\begin{document}
+\fontsize{8.35}{9.5}\selectfont
+
+\begin{center}
+  {\fontsize{17}{18}\selectfont\bfseries NANZHU YIN}\par\vspace{1pt}
+  \href{mailto:kakaxiyidaqi@gmail.com}{kakaxiyidaqi@gmail.com}\par\vspace{1pt}
+\end{center}
+\vspace{-4pt}
+
+\section{PROFILE}
+Doctoral student at Lingnan University and part-time lecturer at HKCT Institute of Higher Education. I study how language model agents combine findings from multiple tools, verify evidence and document their conclusions in smart contract audit reports.
+
+\section{EDUCATION}
+\entry{Lingnan University | Doctor of Artificial Intelligence Studies (DAIS)}{2026 -- Present}
+\entrysub{Lingnan University | MSc in Artificial Intelligence and Business Analytics}{2025 -- 2026}{GPA: 3.53/4.0 | Distinction | Relevant coursework: Machine Learning, Deep Learning, Blockchain, Foundations of AI}
+\entrysub{Lingnan University | MSc in Cross-disciplinary Technologies}{2024 -- 2025}{GPA: 3.33/4.0 | Relevant coursework: Computer Systems and Programming Basics, Control Systems and AI Applications, Product and Process Design}
+\entrysub{Chongqing University of Science and Technology | BEng in Energy Chemical Engineering}{2020 -- 2024}{Relevant coursework: Physical Chemistry, Organic Chemistry, Inorganic Chemistry, Analytical Chemistry}
+
+\section{TEACHING EXPERIENCE}
+\entry{HKCT Institute of Higher Education | Part-time Lecturer}{Sep 2026 -- Present}
+\begin{itemize}
+  \item Teach at the Institute of Cyberspace Technology, prepare learning materials and assess student work.
+\end{itemize}
+\entry{Lingnan University | Part-time Teaching Assistant}{Classroom Support}
+\begin{itemize}
+  \item Demonstrated software setup and basic operations so students could complete practical exercises independently.
+  \item Monitored students' progress and helped resolve missing dependencies, configuration errors and software issues.
+\end{itemize}
+
+\section{INTERNSHIP EXPERIENCE}
+\entry{Chengdu Kaidifeiyan Technology Co., Ltd. | Assistant Development Engineer}{Jun 2026 -- Aug 2026}
+\tech{Ubuntu, Docker, GPUStack, LightRAG, MinerU, LlamaIndex, PostgreSQL, Neo4j, Milvus, FastAPI}
+\begin{itemize}
+  \item Helped deploy an internal document formatting system and tested the workflow from Word upload and parsing to delivery of formatted DOCX files.
+  \item Tested document parsing, graph construction and retrieval in LightRAG, checking the references returned by its query API.
+  \item Documented how the system stores document metadata, entity relationships and vector indexes. Wrote API, deployment and troubleshooting guides.
+\end{itemize}
+\entry{Sharetronic Data Technology Co., Ltd. | Assistant Software Engineer}{Jul 2025 -- Aug 2025}
+\tech{Linux, Ubuntu, virtual machines, Shell, SDK builds}
+\begin{itemize}
+  \item Configured a build toolchain and dependencies on Ubuntu virtual machines, ran SDK build scripts and verified the outputs.
+  \item Traced build errors to missing dependencies, incorrect paths, permissions and incompatible versions.
+\end{itemize}
+
+\section{RESEARCH \& PROJECTS}
+\entry{Multi-Agent Smart Contract Auditing and Reporting}{Web3Bugs}
+\begin{itemize}
+  \item Helped design a Solidity audit workflow. Standardized outputs from Slither, Mythril and other tools as JSON for deduplication, verification and reporting.
+  \item Analyzed results for 33 Web3Bugs samples. The workflow retained 386 of 498 initial findings after screening.
+\end{itemize}
+\entry{Smart Contract Audit Reporting with OpenClaw}{Web3Bugs}
+\begin{itemize}
+  \item Helped design an eight-stage workflow with separate steps for context assembly, evidence checks, false positive filtering and report generation.
+  \item Processed 102 project reports. The workflow produced 96 valid JSON reports containing 245 findings, which I analyzed across 21 categories.
+\end{itemize}
+\entry{AI + Web3 Security Education Assistant}{AIREA 2026 Shortlist}
+\tech{Python, JavaScript, Shell, Solidity, GPTScan, solc-select, Node.js}
+\begin{itemize}
+  \item Contributed to a teaching prototype that explains smart contract findings to learners in English and Chinese.
+  \item Built single-project and batch scanning workflows with retries and metadata export. Resolved Solidity compiler and dependency conflicts.
+\end{itemize}
+
+\section{PUBLICATIONS}
+\entry{Evaluating an OpenClaw-Based Workflow for Smart Contract Audit Report Generation}{CCSB 2026 | Published\newline \href{https://doi.org/10.1109/CCSB71176.2026.11716475}{DOI}}
+\entry{eVTOken: A Privacy-Preserving and Traceable Data Infrastructure for Trustworthy Low-Altitude Economy Application}{ADMA 2026 | Published\newline CCF C | \href{https://doi.org/10.1007/978-981-92-7744-5_27}{DOI}}
+\entry{From Findings to Reports: Multi-Agent Smart Contract Repair-as-a-Service with Tool Fusion, Deduplication, and Second-Pass Validation}{SSE 2026 | Published\newline CCF C | \href{https://doi.org/10.1109/SSE72781.2026.00038}{DOI}}
+\entry{Evidence-Grounded Review Intelligence for Inspectable E-Commerce Knowledge Discovery}{WI-IAT 2026 | Accepted\newline \href{https://www.wi-iat.info/wi-iat2026/pdf/WI_IAT_26_Program.pdf\#page=50}{Program}}
+
+\section{SKILLS}
+\skillrow{Research Methods}{Literature review, experimental design, benchmark analysis, evidence verification, technical writing}
+\skillrow{Teaching}{Course materials, classroom demonstrations, practical instruction, student assessment and technical support}
+\skillrow{Programming}{Python, JavaScript, Solidity, graphs, hash tables, sorting, search and complexity analysis}
+\skillrow{AI and Data Systems}{OpenClaw, LightRAG, MinerU, LlamaIndex, BERT, BERTopic, PostgreSQL, Neo4j, Milvus}
+\skillrow{Engineering Tools}{Linux, Docker, Shell, GPUStack, Ollama, FastAPI, Node.js, GitHub}
+\skillrow{Smart Contracts}{Slither, Mythril, SmartBugs, GPTScan, Ethereum testnets, ERC-20, ERC-721, IPFS}
+
+\section{AWARDS \& CERTIFICATES}
+\begin{itemize}
+  \item College English Test Band 4 (CET-4)
+  \item Second Prize, Team Chemistry Experiment Competition, Chongqing University of Science and Technology
+\end{itemize}
+
+\end{document}

@@ -34,11 +34,11 @@ export const i18n = {
   sections: {
     about: {
       eyebrow: { zh: "Profile", en: "Profile", zhHant: "Profile" },
-      title: { zh: "研究型工程个人主页", en: "Research-engineering profile", zhHant: "研究型工程個人主頁" }
+      title: { zh: "关于我", en: "About me", zhHant: "關於我" }
     },
     focus: {
       eyebrow: { zh: "Research Focus", en: "Research Focus", zhHant: "Research Focus" },
-      title: { zh: "四个长期方向", en: "Four long-term directions", zhHant: "四個長期方向" }
+      title: { zh: "研究方向", en: "Research interests", zhHant: "研究方向" }
     },
     projects: {
       eyebrow: { zh: "Selected Projects", en: "Selected Projects", zhHant: "Selected Projects" },
@@ -47,11 +47,11 @@ export const i18n = {
     },
     publications: {
       eyebrow: { zh: "Publications", en: "Publications", zhHant: "Publications" },
-      title: { zh: "论文与投稿", en: "Publications and submissions", zhHant: "論文與投稿" }
+      title: { zh: "学术论文", en: "Selected papers", zhHant: "學術論文" }
     },
     experience: {
-      eyebrow: { zh: "Internship Experience", en: "Internship Experience", zhHant: "Internship Experience" },
-      title: { zh: "实习经历", en: "Internship experience", zhHant: "實習經歷" }
+      eyebrow: { zh: "Experience", en: "Experience", zhHant: "Experience" },
+      title: { zh: "教学与实习", en: "Teaching and internships", zhHant: "教學與實習" }
     },
     education: {
       eyebrow: { zh: "Education", en: "Education", zhHant: "Education" },
@@ -59,11 +59,11 @@ export const i18n = {
     },
     stack: {
       eyebrow: { zh: "Tech Stack", en: "Tech Stack", zhHant: "Tech Stack" },
-      title: { zh: "技术矩阵", en: "Technology matrix", zhHant: "技術矩陣" }
+      title: { zh: "技术与工具", en: "Tools and methods", zhHant: "技術與工具" }
     },
     contact: {
       eyebrow: { zh: "Contact", en: "Contact", zhHant: "Contact" },
-      title: { zh: "联系与资料", en: "Contact and materials", zhHant: "聯絡與資料" }
+      title: { zh: "联系与合作", en: "Get in touch", zhHant: "聯絡與合作" }
     }
   },
   labels: {
@@ -72,12 +72,7 @@ export const i18n = {
     highlights: { zh: "展示重点", en: "Highlights", zhHant: "展示重點" },
     metrics: { zh: "指标", en: "Metrics", zhHant: "指標" },
     keywords: { zh: "关键词", en: "Keywords", zhHant: "關鍵詞" },
-    awards: { zh: "奖项", en: "Awards", zhHant: "獎項" },
-    sourceNote: {
-      zh: "内容来源：最新 resume.docx",
-      en: "Content source: latest resume.docx",
-      zhHant: "內容來源：最新 resume.docx"
-    }
+    awards: { zh: "奖项", en: "Awards", zhHant: "獎項" }
   }
 };
 

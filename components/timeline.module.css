@@ -1,0 +1,311 @@
+.group,
+.education {
+  --rail: 3rem;
+  --row: clamp(1.5rem, 2.4vw, 2.125rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(2rem, 5vw, 5rem);
+}
+
+.group,
+.degrees {
+  border-top: 1px solid rgb(var(--line) / 0.18);
+}
+
+.groupTitle {
+  padding-top: var(--row);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  gap: clamp(1rem, 2.2vw, 2rem);
+  padding-block: var(--row);
+}
+
+.entry + .entry .record::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--row));
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(var(--line) / 0.12);
+}
+
+.entry:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--row) + var(--rail) + 0.5rem);
+  left: calc(var(--rail) / 2);
+  height: calc(100% - var(--rail) - 1rem);
+  width: 1px;
+  background: rgb(var(--line) / 0.16);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: var(--rail);
+  aspect-ratio: 1;
+  align-self: start;
+  color: rgb(var(--accent));
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--line) / 0.16);
+  border-radius: 0.65rem;
+  font-size: 0.825rem;
+  font-weight: 600;
+  transition: border-color 240ms ease, transform 340ms var(--ease-out);
+}
+
+.badge:has(img) {
+  background: #faf7ef;
+  border-color: rgb(36 24 16 / 0.14);
+}
+
+.badge img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
+.record {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.identity,
+.school {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.identity {
+  justify-content: space-between;
+}
+
+.identity h3,
+.identity h4 {
+  font-weight: 550;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.date,
+.school span {
+  font: 0.75rem/1.6 var(--font-mono);
+  letter-spacing: 0.01em;
+  color: rgb(var(--accent));
+  font-variant-numeric: tabular-nums;
+}
+
+.school,
+.role {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.summary,
+.expanded,
+.awards li {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: rgb(var(--muted));
+}
+
+.summary {
+  margin-top: 0.5rem;
+  max-width: 74ch;
+}
+
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  color: rgb(var(--text));
+  font-size: 0.8125rem;
+  font-weight: 550;
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.details summary::-webkit-details-marker,
+.details .less,
+.details[open] .more {
+  display: none;
+}
+
+.details[open] .less {
+  display: inline;
+}
+
+.plus,
+.plus::before {
+  display: block;
+  height: 1.5px;
+  width: 0.875rem;
+  background: rgb(var(--accent));
+}
+
+.plus::before {
+  content: "";
+  transform: rotate(90deg);
+  transition: transform 300ms var(--ease-out);
+}
+
+.details[open] .plus::before {
+  transform: rotate(0);
+}
+
+/* The native disclosure remains functional without intrinsic-size interpolation. */
+@supports (interpolate-size: allow-keywords) {
+  .details {
+    interpolate-size: allow-keywords;
+  }
+
+  .details::details-content {
+    display: block;
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition: height 400ms var(--ease-out), opacity 280ms ease, content-visibility 400ms allow-discrete;
+  }
+
+  .details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+.expanded {
+  padding-top: 0.5rem;
+}
+
+.expanded ol {
+  display: grid;
+  gap: 1rem 2rem;
+}
+
+.expanded ol li,
+.awards li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.expanded ol span {
+  font-size: 0.6875rem;
+  line-height: 1.665rem;
+  color: rgb(var(--accent));
+}
+
+.stack {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(var(--line) / 0.12);
+}
+
+.awards {
+  border-top: 1px solid rgb(var(--accent));
+}
+
+.awards ul {
+  margin-top: 1.25rem;
+}
+
+.awards li + li {
+  margin-top: 1rem;
+}
+
+.awards svg {
+  margin-top: 0.2rem;
+  color: rgb(var(--accent));
+}
+
+@media (min-width: 900px) {
+  .group {
+    grid-template-columns: minmax(10rem, 21%) minmax(0, 1fr);
+  }
+
+  .education {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 23%);
+  }
+}
+
+@media (min-width: 1180px) {
+  .expanded ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .group,
+  .education {
+    --rail: 2.5rem;
+  }
+
+  .identity {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .record {
+    position: static;
+  }
+
+  .entry + .entry .record::before {
+    top: 0;
+    left: calc(var(--rail) + 1rem);
+  }
+
+  .details {
+    margin-left: calc(-1 * var(--rail) - 1rem);
+  }
+
+  .details summary {
+    margin-left: calc(var(--rail) + 1rem);
+  }
+
+  .expanded {
+    position: relative;
+    background: rgb(var(--bg));
+    padding-block: 1rem;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .entry:hover .badge {
+    border-color: rgb(var(--accent) / 0.7);
+  }
+
+  .details summary:hover {
+    color: rgb(var(--accent));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .entry:hover .badge {
+    transform: translateY(-2px);
+  }
+}

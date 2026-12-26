@@ -1,81 +1,34 @@
-import type { LocalizedList, LocalizedText } from "./types";
+import type { Locale, LocalizedList, LocalizedText } from "./types";
+import { withBasePath } from "@/lib/paths";
 
 export const profile = {
-  name: {
-    zh: "阴南竹",
-    en: "YIN Nanzhu",
-    zhHant: "陰南竹"
-  } satisfies LocalizedText,
-  romanName: "YIN Nanzhu",
-  phone: "15998967550",
+  name: { zh: "阴南竹", en: "Nanzhu Yin", zhHant: "陰南竹" },
   email: "kakaxiyidaqi@gmail.com",
   role: {
-    zh: "AI + Web3 Security Researcher / LLM Agent & RAG Systems Developer",
-    en: "AI + Web3 Security Researcher / LLM Agent & RAG Systems Developer",
-    zhHant: "AI + Web3 Security Researcher / LLM Agent & RAG Systems Developer"
+    zh: "岭南大学博士生 · 港专学院兼职讲师",
+    en: "Doctoral student at Lingnan University · Part-time lecturer at HKCT",
+    zhHant: "嶺南大學博士生 · 港專學院兼職講師"
   } satisfies LocalizedText,
-  target: {
-    zh: "求职方向：AI + Web3 安全实习｜智能合约审计研究实习｜LLM Agent / RAG 应用实习",
-    en: "Target roles: AI + Web3 security intern | Smart contract audit research intern | LLM Agent / RAG application intern",
-    zhHant: "求職方向：AI + Web3 安全實習｜智慧合約審計研究實習｜LLM Agent / RAG 應用實習"
-  } satisfies LocalizedText,
-  facts: {
-    zh: [
-      "岭南大学人工智能与商业分析理学硕士、融合科技理学硕士",
-      "岭南大学人工智能研究博士（DAIS）在读",
-      "聚焦智能合约安全、LLM Agent 与 RAG 系统"
-    ],
-    en: [
-      "MSc in Artificial Intelligence and Business Analytics and MSc in Integrated Technology, Lingnan University",
-      "Doctor of Artificial Intelligence Studies (DAIS) student at Lingnan University",
-      "Focused on smart contract security, LLM Agent workflows, and RAG systems"
-    ],
-    zhHant: [
-      "嶺南大學人工智慧與商業分析理學碩士、融合科技理學碩士",
-      "嶺南大學人工智能研究博士（DAIS）在讀",
-      "聚焦智慧合約安全、LLM Agent 與 RAG 系統"
-    ]
-  } satisfies LocalizedList,
   heroIntro: {
-    zh: "聚焦 AI 辅助智能合约安全分析、LLM Agent 工作流、区块链安全、LightRAG 知识图谱与内网 AI Agent 系统部署。",
-    en: "Focused on AI-assisted smart contract security analysis, LLM Agent workflows, blockchain security, LightRAG knowledge graphs, and intranet AI Agent system deployment.",
-    zhHant: "聚焦 AI 輔助智慧合約安全分析、LLM Agent 工作流、區塊鏈安全、LightRAG 知識圖譜與內網 AI Agent 系統部署。"
+    zh: "我研究大语言模型如何协助审计智能合约，关注多智能体协作、证据核验与知识检索。",
+    en: "I study how language models can help audit smart contracts, with a focus on agent collaboration, evidence verification and knowledge retrieval.",
+    zhHant: "我研究大型語言模型如何協助審計智能合約，關注多智能體協作、證據核驗與知識檢索。"
   } satisfies LocalizedText,
-  keywords: {
-    zh: [
-      "AI-assisted Smart Contract Auditing",
-      "LLM Agent Workflow",
-      "Graph-based RAG Systems",
-      "Blockchain Traceability"
-    ],
-    en: [
-      "AI-assisted Smart Contract Auditing",
-      "LLM Agent Workflow",
-      "Graph-based RAG Systems",
-      "Blockchain Traceability"
-    ],
-    zhHant: [
-      "AI-assisted Smart Contract Auditing",
-      "LLM Agent Workflow",
-      "Graph-based RAG Systems",
-      "Blockchain Traceability"
-    ]
-  } satisfies LocalizedList,
   about: {
     zh: [
-      "岭南大学人工智能与商业分析理学硕士毕业，具备融合科技理学硕士背景，现于岭南大学攻读人工智能研究博士（DAIS）。",
-      "研究方向集中于 AI 辅助智能合约安全分析、LLM Agent 工作流、区块链安全与 RAG 系统。",
-      "具备 OpenClaw、LightRAG、内网 AI Agent、智能合约审计和 Web3 安全教育原型实践经验。"
+      "我在岭南大学攻读人工智能研究博士学位（DAIS），此前在这里完成了融合科技和人工智能与商业分析两个硕士项目。",
+      "读者能从模型的结论追溯到原始证据吗？无论是搭建内网知识库，还是设计智能合约审计流程，我都会先问这个问题。",
+      "在港专学院任教时，我把复杂的操作拆成可以独立验证的步骤。学生可以从运行结果里看出哪一步出了问题，再动手修正。"
     ],
     en: [
-      "YIN Nanzhu graduated from Lingnan University with an MSc in Artificial Intelligence and Business Analytics, has an MSc background in Integrated Technology, and is pursuing the Doctor of Artificial Intelligence Studies (DAIS) at Lingnan University.",
-      "His research focuses on AI-assisted smart contract security analysis, LLM Agent workflows, blockchain security, and RAG systems.",
-      "His practice covers OpenClaw, LightRAG, intranet AI Agent deployment, smart contract auditing, and Web3 security education prototypes."
+      "I am pursuing a Doctor of Artificial Intelligence Studies (DAIS) at Lingnan University, where I earned master’s degrees in Cross-disciplinary Technologies and in Artificial Intelligence and Business Analytics.",
+      "Building internal knowledge bases and designing smart contract audits led me to the same question. Can a reader trace a model’s conclusion back to the original evidence?",
+      "In my teaching at HKCT Institute of Higher Education, I break complex tasks into steps students can check for themselves. They can use each result to find and fix problems as they go."
     ],
     zhHant: [
-      "嶺南大學人工智慧與商業分析理學碩士畢業，具備融合科技理學碩士背景，現於嶺南大學修讀人工智能研究博士（DAIS）。",
-      "研究方向集中於 AI 輔助智慧合約安全分析、LLM Agent 工作流、區塊鏈安全與 RAG 系統。",
-      "具備 OpenClaw、LightRAG、內網 AI Agent、智慧合約審計和 Web3 安全教育原型實踐經驗。"
+      "我在嶺南大學攻讀人工智能研究博士學位（DAIS），此前在這裏完成了融合科技和人工智能與商業分析兩個碩士課程。",
+      "讀者能從模型的結論追溯到原始證據嗎？無論是搭建內聯網知識庫，還是設計智能合約審計流程，我都會先問這個問題。",
+      "在港專學院任教時，我把複雜的操作拆成可以獨立驗證的步驟。學生可以從執行結果裏看出哪一步出了問題，再動手修正。"
     ]
   } satisfies LocalizedList,
   githubLinks: [
@@ -83,3 +36,7 @@ export const profile = {
     "https://github.com/Chaosrussell/Lingnan-CrownCred"
   ]
 };
+
+export function cvPath(locale: Locale) {
+  return withBasePath(locale === "en" ? "/cv-en.pdf" : "/cv.pdf");
+}
